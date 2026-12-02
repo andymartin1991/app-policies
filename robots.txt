@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andymartin1991.github.io/app-policies/psicotecnicos-tropa/sitemap.xml
