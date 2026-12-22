@@ -227,6 +227,7 @@
         Ver Psicotécnicos Tropa 2027 en Google Play
       </a>
     </section>
+  <p style="margin:22px 0"><a href="./pruebas-fisicas-tropa-2027.html#reto-aptitudes">Practicar los siete bloques y repasar mis fallos</a></p>
   </main>
 
   <footer>
@@ -261,6 +262,18 @@
     });
     searchInput.addEventListener("input", applyFilter);
     applyFilter();
+  </script>
+  <script id="medir-salida-play">
+  // El enlace directo funciona aunque la medición no esté disponible.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="https://play.google.com/store/apps/details"]');
+    if (!link || !event.isTrusted || event.defaultPrevented || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    const tag = new URLSearchParams(new URL(link.href).searchParams.get('referrer') || '').get('utm_campaign');
+    if (tag && /^[a-z0-9_]{3,42}$/.test(tag)) {
+      fetch('https://psicotecnicos-tropa-bot.andymartin1991.workers.dev/m/click/web_seo/' + tag,
+        {method:'POST', mode:'no-cors', keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'}).catch(()=>{});
+    }
+  });
   </script>
 </body>
 </html>
