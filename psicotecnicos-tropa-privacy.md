@@ -1,6 +1,6 @@
 # Política de Privacidad — Psicotécnicos Tropa
 
-**Última actualización:** 18/07/2026
+**Última actualización:** 26/12/2026
 
 Esta Política de Privacidad describe cómo se gestionan los datos cuando utilizas la aplicación móvil **Psicotécnicos Tropa** (en adelante, la “App”).
 
@@ -23,13 +23,25 @@ La App está diseñada para funcionar sin necesidad de cuenta. Aun así, para qu
 ### 2.2 Datos de uso y progreso (almacenamiento local)
 - **Qué se guarda:** progreso de entrenamiento (bloque/posición) y resultados de simulacros.
 - **Para qué se usa:** permitir que el usuario continúe donde lo dejó y ver su evolución.
-- **Dónde se guarda:** en el propio dispositivo (SharedPreferences). **No se sincroniza con servidores propios**.
+- **Dónde se guarda:** en el propio dispositivo (SharedPreferences). El intento gratuito tiene un sistema de recuperación separado, descrito en el apartado 2.4.
 
 ### 2.3 Compras y suscripciones
 La App utiliza **Google Play Billing** (Android) y el SDK de **RevenueCat** para gestionar compras y suscripciones.
 
 - RevenueCat puede tratar información relacionada con la compra/suscripción (p. ej. estado de la suscripción, identificadores de producto, eventos de compra) para prestar el servicio.
 - Las compras se procesan por **Google Play**. La App no recibe ni almacena datos de pago sensibles (p. ej. número de tarjeta).
+
+### 2.4 Simulacro gratuito en Android
+
+Para recuperar el intento gratuito tras reinstalar, se envían a Cloudflare el identificador de Android limitado a la app y al perfil, junto con un token de Play Integrity. El servicio conserva un valor derivado del identificador, el estado del intento y su progreso. Google verifica la instalación. El servidor de la app no guarda el identificador original en claro.
+
+### 2.5 Tropa IA
+
+La guía consulta en el móvil los resultados, el baremo, el número de fallos y, tras responder, el ejercicio corregido. El panel conserva hasta 20 intercambios en memoria. Puedes borrarlos en Opciones. No incluyas información sensible.
+
+La conversación libre es opcional. Si la activas, la app comprueba si Gemini Nano está disponible. Si no lo está, algunos móviles permiten descargar Qwen3 desde Hugging Face. La descarga solo comienza si la aceptas. El modelo ocupa unos 344 MB, se guarda en el almacenamiento privado de la app y puede eliminarse desde Opciones. Las preguntas, las respuestas y el resumen de progreso usados para generar texto se procesan en el dispositivo.
+
+Si pulsas «Reportar respuesta» y eliges un motivo, la app envía al equipo a través de Cloudflare el motivo, el tipo de consulta y el modelo. El servicio conserva durante 30 días una marca diaria por combinación de categorías. El aviso no incluye textos del chat, identificadores del móvil ni resultados.
 
 ## 3. Servicios de terceros
 
@@ -44,6 +56,13 @@ La App usa los siguientes servicios/SDKs de terceros:
 - **Finalidad:** procesamiento de compras y suscripciones.
 - **Más información:** https://policies.google.com/privacy
 
+### 3.3 Servicios técnicos y modelos locales
+
+- [Google ML Kit](https://developers.google.com/ml-kit/android-data-disclosure) puede transmitir información técnica de la aplicación y del dispositivo, identificadores de instalación, métricas de rendimiento y tamaños de entrada y salida con fines de diagnóstico y análisis de uso.
+- [Hugging Face](https://huggingface.co/privacy) y su red de distribución reciben la solicitud de descarga de [Qwen3](https://huggingface.co/litert-community/Qwen3-0.6B), incluida la dirección IP.
+- [Cloudflare](https://www.cloudflare.com/privacypolicy/) procesa solicitudes del simulacro gratuito, avisos de respuestas y señales agregadas de uso. Para medir el uso se transmiten eventos y categorías de procedencia, sin el texto del chat.
+- Los avisos de convocatoria se descargan desde GitHub. Abrir una fuente externa conecta con el sitio correspondiente. Los proveedores de red pueden tratar la dirección IP y otros datos técnicos para atender las solicitudes.
+
 ## 4. Publicidad y analítica
 
 - **Publicidad:** la App **no muestra anuncios**.
@@ -53,7 +72,7 @@ La App usa los siguientes servicios/SDKs de terceros:
 
 La App puede solicitar/usar los siguientes permisos:
 
-- **Internet (`android.permission.INTERNET`)**: necesario para comunicarse con Google Play/RevenueCat durante la gestión de compras/suscripciones y para abrir enlaces (por ejemplo, soporte o enlaces a Google Play).
+- **Internet (`android.permission.INTERNET`)**: necesario para comunicarse con Google Play/RevenueCat durante la gestión de compras/suscripciones, acceder a los servicios del apartado 3 y abrir enlaces (por ejemplo, soporte o enlaces a Google Play).
 - **Billing (`com.android.vending.BILLING`)**: necesario para compras dentro de la app.
 
 ## 6. Base legal
@@ -72,7 +91,7 @@ Dependiendo del tipo de datos:
 
 La App **no vende** datos personales.
 
-Los datos pueden compartirse únicamente con:
+Los servicios descritos en el apartado 3 reciben los datos necesarios para sus funciones, entre ellos los siguientes:
 - **Google Play** (procesamiento y verificación de compras).
 - **RevenueCat** (gestión de suscripciones).
 
