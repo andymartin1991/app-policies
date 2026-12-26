@@ -39,7 +39,7 @@ Para recuperar el intento gratuito tras reinstalar, se envían a Cloudflare el i
 
 La guía consulta en el móvil los resultados, el baremo, el número de fallos y, tras responder, el ejercicio corregido. El panel conserva hasta 20 intercambios en memoria. Puedes borrarlos en Opciones. No incluyas información sensible.
 
-La conversación libre es opcional. Si la activas, la app comprueba si Gemini Nano está disponible. Si no lo está, algunos móviles permiten descargar Qwen3 desde Hugging Face. La descarga solo comienza si la aceptas. El modelo ocupa unos 344 MB, se guarda en el almacenamiento privado de la app y puede eliminarse desde Opciones. Las preguntas, las respuestas y el resumen de progreso usados para generar texto se procesan en el dispositivo.
+La conversación libre es opcional. Si la activas, la app comprueba si Gemini Nano está disponible. Si faltan componentes de Gemini Nano, la app te pedirá permiso antes de solicitar su descarga a Android AICore. Android gestiona esos componentes y puede continuar la descarga aunque cierres el panel. Como alternativa, algunos móviles permiten descargar Qwen3 desde Hugging Face. La descarga solo comienza si la aceptas. El modelo ocupa unos 344 MB, se guarda en el almacenamiento privado de la app y puede eliminarse desde Opciones. Las preguntas, las respuestas y el resumen de progreso usados para generar texto se procesan en el dispositivo.
 
 Si pulsas «Reportar respuesta» y eliges un motivo, la app envía al equipo a través de Cloudflare el motivo, el tipo de consulta y el modelo. El servicio conserva durante 30 días una marca diaria por combinación de categorías. El aviso no incluye textos del chat, identificadores del móvil ni resultados.
 
