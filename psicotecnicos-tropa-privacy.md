@@ -1,6 +1,6 @@
 # Política de Privacidad — Psicotécnicos Tropa
 
-**Última actualización:** 26/12/2026
+**Última actualización:** 27/12/2026
 
 Esta Política de Privacidad describe cómo se gestionan los datos cuando utilizas la aplicación móvil **Psicotécnicos Tropa** (en adelante, la “App”).
 
@@ -39,7 +39,7 @@ Para recuperar el intento gratuito tras reinstalar, se envían a Cloudflare el i
 
 La guía consulta en el móvil los resultados, el baremo, el número de fallos y, tras responder, el ejercicio corregido. El panel conserva hasta 20 intercambios en memoria. Puedes borrarlos en Opciones. No incluyas información sensible.
 
-La conversación libre es opcional. Si la activas, la app comprueba si Gemini Nano está disponible. Si faltan componentes de Gemini Nano, la app te pedirá permiso antes de solicitar su descarga a Android AICore. Android gestiona esos componentes y puede continuar la descarga aunque cierres el panel. Como alternativa, algunos móviles permiten descargar Qwen3 desde Hugging Face. La descarga solo comienza si la aceptas. El modelo ocupa unos 344 MB, se guarda en el almacenamiento privado de la app y puede eliminarse desde Opciones. Las preguntas, las respuestas y el resumen de progreso usados para generar texto se procesan en el dispositivo.
+Al abrir Tropa IA, la app comprueba por defecto si puede usar Gemini Nano a través de Google ML Kit. Si no está listo, usa Qwen3 si ya está instalado y hay suficiente memoria libre. En los demás casos usa la guía local. En Opciones puedes elegir «Usar solo la guía». Esta preferencia se guarda en el móvil y evita las comprobaciones automáticas en las siguientes aperturas. La comprobación no envía tus mensajes ni inicia descargas de modelos. Si faltan componentes de Gemini Nano, la app te pedirá permiso antes de solicitar su descarga a Android AICore. Android gestiona esos componentes y puede continuar la descarga aunque cierres el panel. Como alternativa, algunos móviles permiten descargar Qwen3 desde Hugging Face. La descarga solo comienza si la aceptas. El modelo ocupa unos 344 MB, se guarda en el almacenamiento privado de la app y puede eliminarse desde Opciones. Las preguntas, las respuestas y el resumen de progreso usados para generar texto se procesan en el dispositivo.
 
 Si pulsas «Reportar respuesta» y eliges un motivo, la app envía al equipo a través de Cloudflare el motivo, el tipo de consulta y el modelo. El servicio conserva durante 30 días una marca diaria por combinación de categorías. El aviso no incluye textos del chat, identificadores del móvil ni resultados.
 
