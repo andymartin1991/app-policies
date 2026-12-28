@@ -68,18 +68,25 @@
     :focus-visible{outline:3px solid #c77900;outline-offset:3px}
     @media(max-width:480px){.hero{padding:24px 16px}main{padding:16px 12px}.card{padding:16px}.nav-links{flex-wrap:nowrap;overflow-x:auto}.nav-links a{white-space:nowrap}.result-box{padding:20px 14px}.big-score{font-size:2rem}}
   </style>
+<link rel="stylesheet" href="./practica.css">
+<script defer src="./practica.js"></script>
 </head>
-<body>
-  <nav class="nav-bar" aria-label="Herramientas Tropa y Marinería 2027">
-    <div class="nav-links">
-      <a href="./">🧮 Calculadora Baremo 2027</a>
-      <a class="active" href="./test-psicotecnico-tropa-gratis.html">🎯 Mini-Test Psicotécnico Online</a>
-      <a href="./trucos-psicotecnicos-tropa-2027.html">⚡ Trucos Psicotécnicos 2027</a>
-      <a href="./razonamiento-espacial-tropa.html">Ejercicios de espacial</a>
-      <a href="./notas-de-corte-tropa-2027.html">📊 Notas de Corte y Aciertos 2027</a>
-      <a href="./pruebas-fisicas-tropa-2027.html">🏃 Pruebas Físicas 2027</a>
-    </div>
-  </nav>
+<body data-page="test" class="pt-table">
+<nav class="pt-nav" aria-label="Navegación principal"><div>
+  <a class="pt-brand" href="./">Psicotécnicos <b>Tropa</b></a>
+  <a class="pt-test" href="./test-psicotecnico-tropa-gratis.html">Test gratis</a>
+  <details><summary>Menú</summary><div>
+    <a href="./#bloques">Las siete aptitudes</a>
+    <a href="./#baremo">Calculadora de baremo</a>
+    <a href="./simulacro-tropa-gratis.html">Simulacro breve</a>
+    <a href="./plan-estudio-tropa-30-dias.html">Plan de 30 días</a>
+    <a href="./cuantos-fallos-tropa.html">Aciertos y fallos</a>
+    <a href="./trucos-psicotecnicos-tropa-2027.html">Trucos de examen</a>
+    <a href="./notas-de-corte-tropa-2027.html">Notas de corte</a>
+    <a href="./pruebas-fisicas-tropa-2027.html">Pruebas físicas</a>
+  </div></details>
+</div></nav>
+
 
   <header class="hero">
     <div class="wrap">
@@ -202,7 +209,9 @@
             button.textContent=/^[A-D][)]/.test(value)?value:"ABCD"[k]+") "+value;
             button.onclick=()=>{
               if(turn!==round||picks.has(item))return;
+              if (!session.review && !picks.size) globalThis.ptMeasure?.('begin');
               picks.set(item,k);
+              if (!session.review && picks.size===items.length) globalThis.ptMeasure?.('complete');
               mark(k);
               progress();
               if(picks.size===items.length)finish(true);
@@ -263,5 +272,6 @@
     }
   });
   </script>
+<p class="pt-privacy">Preparación independiente, sin vinculación oficial con el Ministerio de Defensa. Contamos visitas, origen por categoría y actividad de práctica sin cookies ni identificadores personales. Puedes desactivarlo con DNT o GPC.</p>
 </body>
 </html>
